@@ -4,7 +4,7 @@
 
 <p align="center">A growing catalogue of gym machines, racks, bars and weights, modelled in code with <a href="https://threejs.org">three.js</a> and GLSL.</p>
 
-<p align="center"><b>66 pieces so far</b>&nbsp;· real-world sizes in metres&nbsp;· moving parts&nbsp;· recolour live&nbsp;· no model files to download&nbsp;· <a href="LICENSE">MIT licence</a></p>
+<p align="center"><b>81 pieces so far</b>&nbsp;· real-world sizes in metres&nbsp;· moving parts&nbsp;· recolour live&nbsp;· no model files to download&nbsp;· <a href="LICENSE">MIT licence</a></p>
 
 <p align="center"><a href="#in-motion">In motion</a>&nbsp;· <a href="#colour-presets">Colour presets</a>&nbsp;· <a href="#gallery">All the pieces</a>&nbsp;· <a href="#quick-start">Quick start</a>&nbsp;· <a href="#use-one-piece-in-your-own-threejs-scene">Use a piece in your scene</a></p>
 
@@ -41,7 +41,7 @@ Seven presets come with the catalogue. You can also set the material type and co
 
 ## Gallery
 
-66 pieces so far, with more on the way. Click a picture for the full-size still. All stills are rendered with the code in this repository, in a mix of the colour presets above; any piece can wear any of them. [EQUIPMENT.md](EQUIPMENT.md) lists every piece with its size and what moves.
+81 pieces so far, with more on the way. Click a picture for the full-size still. All stills are rendered with the code in this repository, in a mix of the colour presets above; any piece can wear any of them. [EQUIPMENT.md](EQUIPMENT.md) lists every piece with its size and what moves.
 
 **Jump to:** [Chest](#chest) · [Back](#back) · [Legs](#legs) · [Shoulders](#shoulders) · [Arms](#arms) · [Core](#core) · [Racks and cables](#racks-and-cables) · [Benches](#benches) · [Bars](#bars) · [Weights and storage](#weights-and-storage) · [Cardio](#cardio) · [Gym fit-out](#gym-fit-out)
 

@@ -135,6 +135,36 @@ import * as cleaningStation from './cleaning-station/index.js';
 import cleaningStationMeta from './cleaning-station/meta.json';
 import * as speakers from './speakers/index.js';
 import speakersMeta from './speakers/meta.json';
+import * as chestPress from './chest-press/index.js';
+import chestPressMeta from './chest-press/meta.json';
+import * as seatedRow from './seated-row/index.js';
+import seatedRowMeta from './seated-row/meta.json';
+import * as pecFly from './pec-fly/index.js';
+import pecFlyMeta from './pec-fly/meta.json';
+import * as hipAbduction from './hip-abduction/index.js';
+import hipAbductionMeta from './hip-abduction/meta.json';
+import * as hipAdduction from './hip-adduction/index.js';
+import hipAdductionMeta from './hip-adduction/meta.json';
+import * as selectorizedLegPress from './selectorized-leg-press/index.js';
+import selectorizedLegPressMeta from './selectorized-leg-press/meta.json';
+import * as seatedCalf from './seated-calf/index.js';
+import seatedCalfMeta from './seated-calf/meta.json';
+import * as lateralRaise from './lateral-raise/index.js';
+import lateralRaiseMeta from './lateral-raise/meta.json';
+import * as assistedPullup from './assisted-pullup/index.js';
+import assistedPullupMeta from './assisted-pullup/meta.json';
+import * as gluteKickback from './glute-kickback/index.js';
+import gluteKickbackMeta from './glute-kickback/meta.json';
+import * as uprightBike from './upright-bike/index.js';
+import uprightBikeMeta from './upright-bike/meta.json';
+import * as recumbentBike from './recumbent-bike/index.js';
+import recumbentBikeMeta from './recumbent-bike/meta.json';
+import * as spinBike from './spin-bike/index.js';
+import spinBikeMeta from './spin-bike/meta.json';
+import * as elliptical from './elliptical/index.js';
+import ellipticalMeta from './elliptical/meta.json';
+import * as skiErg from './ski-erg/index.js';
+import skiErgMeta from './ski-erg/meta.json';
 
 export const ASSETS = {
 	_calibration: { meta: calibrationMeta, build: calibration.build },
@@ -204,6 +234,21 @@ export const ASSETS = {
 	'chalk-bowl': { meta: chalkBowlMeta, build: chalkBowl.build },
 	'cleaning-station': { meta: cleaningStationMeta, build: cleaningStation.build },
 	speakers: { meta: speakersMeta, build: speakers.build },
+	'chest-press': { meta: chestPressMeta, build: chestPress.build },
+	'seated-row': { meta: seatedRowMeta, build: seatedRow.build },
+	'pec-fly': { meta: pecFlyMeta, build: pecFly.build },
+	'hip-abduction': { meta: hipAbductionMeta, build: hipAbduction.build },
+	'hip-adduction': { meta: hipAdductionMeta, build: hipAdduction.build },
+	'selectorized-leg-press': { meta: selectorizedLegPressMeta, build: selectorizedLegPress.build },
+	'seated-calf': { meta: seatedCalfMeta, build: seatedCalf.build },
+	'lateral-raise': { meta: lateralRaiseMeta, build: lateralRaise.build },
+	'assisted-pullup': { meta: assistedPullupMeta, build: assistedPullup.build },
+	'glute-kickback': { meta: gluteKickbackMeta, build: gluteKickback.build },
+	'upright-bike': { meta: uprightBikeMeta, build: uprightBike.build },
+	'recumbent-bike': { meta: recumbentBikeMeta, build: recumbentBike.build },
+	'spin-bike': { meta: spinBikeMeta, build: spinBike.build },
+	elliptical: { meta: ellipticalMeta, build: elliptical.build },
+	'ski-erg': { meta: skiErgMeta, build: skiErg.build },
 };
 
 export const ASSET_IDS = Object.keys( ASSETS );

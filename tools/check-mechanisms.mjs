@@ -24,7 +24,7 @@ const argOf = ( k ) => {
 
 };
 
-const ALL = [ 'leg-press-45', 'hack-squat', 'smith-machine', 'lat-pulldown', 'cable-crossover', 'adjustable-bench', 'olympic-incline-bench', 'olympic-decline-bench', 'preacher-curl-bench', 'power-rack', 'iso-row', 'iso-bench-press', 'iso-shoulder-press', 'iso-high-row', 'iso-decline-press', 'iso-incline-press', 'iso-front-pulldown', 'ground-base-jammer', 'treadmill', 'rower', 'stair-climber', 'air-bike', 'pendulum-squat', 'landmine', 'shoulder-press', 'biceps-curl', 'triceps-extension', 'ab-crunch', 'ab-bench', 'functional-trainer', 'cable-column', 'leg-extension', 'seated-leg-curl', 'lying-leg-curl', 'lockers', 'hvls-fan', 'cleaning-station', 'speakers' ];
+const ALL = [ 'leg-press-45', 'hack-squat', 'smith-machine', 'lat-pulldown', 'cable-crossover', 'adjustable-bench', 'olympic-incline-bench', 'olympic-decline-bench', 'preacher-curl-bench', 'power-rack', 'iso-row', 'iso-bench-press', 'iso-shoulder-press', 'iso-high-row', 'iso-decline-press', 'iso-incline-press', 'iso-front-pulldown', 'ground-base-jammer', 'treadmill', 'rower', 'stair-climber', 'air-bike', 'pendulum-squat', 'landmine', 'shoulder-press', 'biceps-curl', 'triceps-extension', 'ab-crunch', 'ab-bench', 'functional-trainer', 'cable-column', 'leg-extension', 'seated-leg-curl', 'lying-leg-curl', 'lockers', 'hvls-fan', 'cleaning-station', 'speakers', 'chest-press', 'seated-row', 'pec-fly', 'hip-abduction', 'hip-adduction', 'selectorized-leg-press', 'seated-calf', 'lateral-raise', 'assisted-pullup', 'glute-kickback', 'upright-bike', 'recumbent-bike', 'spin-bike', 'elliptical', 'ski-erg' ];
 const ids =argOf( '--asset' ) ? argOf( '--asset' ).split( ',' ) : ALL;
 const stills = ! argv.includes( '--no-stills' );
 const outDir = join( root, 'renders', 'mechanisms' );
@@ -1873,6 +1873,78 @@ async function pageSuite( { id } ) {
 				detail: ( val ) => [ [ ud().detail === val && tipErr() < 1e-6, `detail ${val}: rebuilt at ${ud().detail}, bar still in the sleeve` ] ],
 			},
 			keep: [ 'yaw', 'pitch' ],
+		};
+
+	}
+
+	const SEL = {
+		'chest-press': 'press', 'seated-row': 'pull', 'pec-fly': 'fly', 'hip-abduction': 'open', 'hip-adduction': 'close',
+		'selectorized-leg-press': 'press', 'seated-calf': 'raise', 'lateral-raise': 'raise', 'assisted-pullup': 'assist', 'glute-kickback': 'kick',
+	};
+	if ( SEL[ id ] ) {
+
+		const work = SEL[ id ];
+		S[ id ] = {
+			order: [ work, 'selectedPlate', 'seatHeight', 'addOn', 'units', 'shroud' ],
+			allow: {
+				[ work ]: [ /^arm$/, /^cable$/, /^stack/ ],
+				selectedPlate: [ /^stack/ ],
+				seatHeight: [ /^seat$/ ],
+				addOn: [ /^stack/ ],
+				units: [ /^stack/, /^cable$/ ],
+				shroud: [ /^shroud/ ],
+			},
+			expect: {
+				[ work ]: ( val ) => [ [ Math.abs( ud().state[ work ] - val ) < 1e-6, `${work} ${val}: state ${ud().state[ work ]}` ] ],
+				selectedPlate: ( val ) => [ [ ud().state.selectedPlate === val, `pin ${val}` ] ],
+				seatHeight: ( val ) => [ [ ud().state.seatHeight === val, `seat ${val}` ] ],
+				addOn: ( val ) => [ [ ud().state.addOn === val, `add-on ${val}` ] ],
+			},
+		};
+
+	}
+
+	if ( id === 'upright-bike' || id === 'recumbent-bike' || id === 'spin-bike' ) {
+
+		S[ id ] = {
+			order: [ 'crank', 'cadence', 'seatHeight', 'resistance' ],
+			values: { cadence: [ 70 ] },
+			allow: { crank: [ /^crank/, /^flywheel$/ ], cadence: [], seatHeight: [ /^seat$/ ], resistance: [ /^resistance$/ ] },
+			expect: {
+				crank: ( val ) => [ [ Math.abs( ud().state.crank - ( val - Math.floor( val ) ) ) < 1e-6, `crank ${val}` ] ],
+				cadence: ( val ) => [ [ ud().state.cadence === val, `cadence ${val}` ] ],
+				seatHeight: ( val ) => [ [ ud().state.seatHeight === val, `seat ${val}` ] ],
+				resistance: ( val ) => [ [ ud().state.resistance === val, `resistance ${val}` ] ],
+			},
+		};
+
+	}
+
+	if ( id === 'elliptical' ) {
+
+		S.elliptical = {
+			order: [ 'stride', 'cadence', 'resistance', 'incline' ],
+			values: { cadence: [ 60 ] },
+			allow: { stride: [ /^pedal-/, /^arm-/, /^flywheel$/ ], cadence: [], resistance: [ /^resistance$/ ], incline: [ /^ramp$/ ] },
+			expect: {
+				stride: ( val ) => [ [ Math.abs( ud().state.stride - ( val - Math.floor( val ) ) ) < 1e-6, `stride ${val}` ] ],
+				cadence: ( val ) => [ [ ud().state.cadence === val, `cadence ${val}` ] ],
+				resistance: ( val ) => [ [ ud().state.resistance === val, `resistance ${val}` ] ],
+				incline: ( val ) => [ [ ud().state.incline === val, `incline ${val}` ] ],
+			},
+		};
+
+	}
+
+	if ( id === 'ski-erg' ) {
+
+		S[ 'ski-erg' ] = {
+			order: [ 'stroke', 'damper' ],
+			allow: { stroke: [ /^handles$/, /^flywheel$/ ], damper: [ /^damper$/ ] },
+			expect: {
+				stroke: ( val ) => [ [ Math.abs( ud().state.stroke - val ) < 1e-6, `stroke ${val}` ] ],
+				damper: ( val ) => [ [ ud().state.damper === val, `damper ${val}` ] ],
+			},
 		};
 
 	}
