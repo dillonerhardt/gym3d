@@ -1,6 +1,6 @@
 # Equipment
 
-66 pieces so far, generated from the asset registry (`src/assets/index.js`) and each piece's `meta.json`.
+81 pieces so far, generated from the asset registry (`src/assets/index.js`) and each piece's `meta.json`.
 Size is the bounding box of the piece as it builds by default, in metres (width x depth x height, Y up, +Z front); pieces that
 open loaded with a bar, plates or weights are measured with that load. "Moves" lists the live controls
 (parts that move without a rebuild); "options" are build-time switches such as units, detail level or style.
@@ -10,19 +10,29 @@ open loaded with a bar, plates or weights are measured with that load. "Moves" l
 | `iso-bench-press` | Iso-Lateral Bench Press | Chest | 1.695 x 1.223 x 1.829 | Both arms, Left arm (-X), Right arm (+X), Seat height (pop-pin hole) (+2 options) |
 | `iso-incline-press` | Iso-Lateral Incline Press | Chest | 1.387 x 1.168 x 1.905 | Both arms, Left arm (-X), Right arm (+X), Seat height (pop-pin hole) (+2 options) |
 | `iso-decline-press` | Iso-Lateral Decline Press | Chest | 1.702 x 1.306 x 1.727 | Both arms, Left arm (-X), Right arm (+X), Seat height (pop-pin hole) (+2 options) |
+| `chest-press` | Selectorized Chest Press | Chest | 0.800 x 0.995 x 1.627 | Press, Pin (plates lifted), Seat height, Add-on weights (5 lb) (+2 options) |
+| `pec-fly` | Selectorized Pec Fly | Chest | 0.912 x 0.767 x 1.627 | Fly, Pin (plates lifted), Seat height, Add-on weights (5 lb) (+2 options) |
 | `lat-pulldown` | Selectorized Lat Pulldown | Back | 1.093 x 1.341 x 2.261 | Pull, Pin (plates lifted) (+4 options) |
 | `iso-front-pulldown` | Iso-Lateral Front Pulldown | Back | 1.245 x 1.651 x 2.006 | Both arms, Left arm (-X), Right arm (+X), Seat height (pop-pin hole), Thigh pad (0 = highest) (+2 options) |
 | `iso-row` | Iso-Lateral Row | Back | 1.27 x 1.549 x 1.321 | Both arms, Left arm (-X), Right arm (+X), Seat height (pop-pin hole) (+1 option) |
 | `iso-high-row` | Iso-Lateral High Row | Back | 1.45 x 1.625 x 2.006 | Both arms, Left arm (-X), Right arm (+X), Seat height (pop-pin hole), Thigh rollers (pin hole) (+2 options) |
+| `seated-row` | Selectorized Seated Row | Back | 0.786 x 1.055 x 1.627 | Pull, Pin (plates lifted), Seat height, Add-on weights (5 lb) (+2 options) |
+| `assisted-pullup` | Assisted Pull-up and Dip | Back | 0.926 x 0.705 x 2.095 | Assist, Pin (plates lifted), Seat height, Add-on weights (5 lb) (+2 options) |
 | `leg-press-45` | 45 Degree Linear Leg Press | Legs | 1.651 x 2.414 x 1.8 | Sled travel, Bottom stop, Back pad (+1 option) |
 | `hack-squat` | Plate-Loaded Hack Squat | Legs | 1.549 x 2.163 x 1.513 | Sled travel, ROM stop, Footplate (+2 options) |
 | `pendulum-squat` | Pendulum Squat | Legs | 1.529 x 2.519 x 2.007 | Swing (0 top, 1 bottom on the stop), Stop post hole (1 low .. 6 high) (+2 options) |
 | `leg-extension` | Leg Extension | Legs | 1.065 x 1.183 x 1.626 | Extension, Pin (plates lifted), Start position (1 = full range), Shin roller (1 = lowest), Back pad (1 = forward), Add-on weights (5 lb) (+2 options) |
 | `seated-leg-curl` | Seated Leg Curl | Legs | 1.071 x 1.433 x 1.626 | Curl, Pin (plates lifted), Start position (1 = full range), Ankle roller (1 = short shin), Thigh pad (1 = highest), Back pad (1 = forward), Add-on weights (5 lb) (+2 options) |
 | `lying-leg-curl` | Lying Leg Curl | Legs | 0.948 x 1.675 x 1.398 | Curl, Pin (plates lifted), Start position (1 = full range), Ankle roller (1 = short shin), Add-on weights (5 lb) (+2 options) |
+| `selectorized-leg-press` | Selectorized Leg Press | Legs | 0.811 x 0.963 x 1.627 | Press, Pin (plates lifted), Seat height, Add-on weights (5 lb) (+2 options) |
+| `seated-calf` | Seated Calf Raise | Legs | 0.801 x 0.935 x 1.627 | Raise, Pin (plates lifted), Seat height, Add-on weights (5 lb) (+2 options) |
+| `hip-abduction` | Hip Abduction | Legs | 0.786 x 0.927 x 1.627 | Open, Pin (plates lifted), Seat height, Add-on weights (5 lb) (+2 options) |
+| `hip-adduction` | Hip Adduction | Legs | 0.909 x 0.858 x 1.627 | Close, Pin (plates lifted), Seat height, Add-on weights (5 lb) (+2 options) |
+| `glute-kickback` | Selectorized Glute Kickback | Legs | 0.786 x 0.730 x 1.627 | Kick, Pin (plates lifted), Seat height, Add-on weights (5 lb) (+2 options) |
 | `shoulder-press` | Shoulder Press | Shoulders | 1.421 x 1.526 x 1.626 | Press, Pin (plates lifted), Seat position, Add-on weights (5 lb) (+2 options) |
 | `iso-shoulder-press` | Iso-Lateral Shoulder Press | Shoulders | 1.524 x 1.325 x 1.848 | Both arms, Left arm (-X), Right arm (+X), Seat height (pop-pin hole) (+2 options) |
 | `ground-base-jammer` | Ground Base Jammer | Shoulders | 2.015 x 1.666 x 2.115 | Both arms, Left arm (-X), Right arm (+X) (+2 options) |
+| `lateral-raise` | Selectorized Lateral Raise | Shoulders | 1.013 x 0.747 x 1.627 | Raise, Pin (plates lifted), Seat height, Add-on weights (5 lb) (+2 options) |
 | `biceps-curl` | Biceps Curl | Arms | 1.041 x 1.149 x 1.398 | Curl, Pin (plates lifted), Handle swing, Seat position (1 = highest), Add-on weights (5 lb) (+2 options) |
 | `triceps-extension` | Triceps Extension | Arms | 1.125 x 1.045 x 1.398 | Extension, Pin (plates lifted), Handle swing, Seat position (1 = highest), Add-on weights (5 lb) (+2 options) |
 | `preacher-curl-bench` | Preacher Curl Bench | Arms | 0.864 x 0.965 x 1.067 | Seat height |
@@ -63,6 +73,11 @@ open loaded with a bar, plates or weights are measured with that load. "Moves" l
 | `rower` | Air Rower | Cardio | 0.607 x 2.447 x 1.154 | Stroke (one loop = one stroke), Stroke rate, Damper, Monitor tilt |
 | `air-bike` | Fan Air Bike | Cardio | 0.763 x 1.471 x 1.329 | Crank (one turn), Cadence, Seat height (hole), Seat fore / aft (stop) |
 | `stair-climber` | Stair Climber (revolving staircase) | Cardio | 0.863 x 1.542 x 2.001 | Step rate (steps/min), Staircase (one step) |
+| `elliptical` | Elliptical Trainer | Cardio | 0.690 x 1.750 x 1.575 | Stride (one loop), Cadence, Resistance, Incline |
+| `upright-bike` | Upright Bike | Cardio | 0.600 x 1.085 x 1.240 | Crank (one turn), Cadence, Seat height, Resistance |
+| `recumbent-bike` | Recumbent Bike | Cardio | 0.600 x 1.550 x 0.910 | Crank (one turn), Cadence, Seat height, Resistance |
+| `spin-bike` | Spin Bike | Cardio | 0.600 x 1.190 x 1.270 | Crank (one turn), Cadence, Seat height, Resistance |
+| `ski-erg` | Ski Ergometer | Cardio | 0.620 x 0.700 x 2.110 | Stroke, Damper |
 | `lockers` | Lockers (3 columns, 6 doors) | Gym fit-out | 1.235 x 0.534 x 1.93 | Open (+1 option) |
 | `reception-desk` | Reception Desk (3.6 m) | Gym fit-out | 3.6 x 0.9 x 1.187 | Screen, keyboard, card reader |
 | `water-fountain` | Bottle-Filler Water Fountain | Gym fit-out | 0.467 x 0.483 x 0.992 | static |
